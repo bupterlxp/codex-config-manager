@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codex Config Manager</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Codex Config Manager</h1>
+          <p id="paths">读取本机 Codex 配置中...</p>
+        </div>
+        <button id="refreshButton" class="iconButton" title="刷新状态" type="button">↻</button>
+      </header>
+
+      <section class="statusBand" aria-live="polite">
+        <div>
+          <span class="label">当前登录</span>
+          <strong id="authMode">-</strong>
+        </div>
+        <div>
+          <span class="label">CLI 状态</span>
+          <strong id="cliStatus">-</strong>
+        </div>
+        <div>
+          <span class="label">默认模型</span>
+          <strong id="modelName">-</strong>
+        </div>
+        <div>
+          <span class="label">凭据存储</span>
+          <strong id="credentialStore">-</strong>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panelHeader">
+            <h2>ChatGPT 登录</h2>
+            <span class="pill">订阅账号</span>
+          </div>
+          <div class="actions">
+            <button id="launchChatGpt" type="button">打开 ChatGPT 登录</button>
+            <button id="launchDevice" class="secondary" type="button">设备码登录</button>
+          </div>
+          <form id="saveCurrentForm" class="stack">
+            <label for="currentName">保存当前登录为 Profile</label>
+            <div class="inline">
+              <input id="currentName" name="name" placeholder="例如：ChatGPT Plus" autocomplete="off" />
+              <button type="submit">保存</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panelHeader">
+            <h2>API Key 登录</h2>
+            <span class="pill">按量计费</span>
+          </div>
+          <form id="apiForm" class="stack">
+            <label for="apiName">Profile 名称</label>
+            <input id="apiName" name="name" placeholder="例如：OpenAI API" autocomplete="off" />
+            <label for="apiKey">OpenAI API key</label>
+            <input id="apiKey" name="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+            <button type="submit">登录并保存 API Profile</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="panel wide">
+        <div class="panelHeader">
+          <h2>完整配置 Profile</h2>
+          <span class="pill">config.toml + auth.json</span>
+        </div>
+        <form id="fullConfigForm" class="stack">
+          <label for="fullName">Profile 名称</label>
+          <input id="fullName" name="name" placeholder="例如：RightCode API" autocomplete="off" />
+          <label for="configToml">config.toml</label>
+          <textarea id="configToml" name="configToml" spellcheck="false"></textarea>
+          <label for="authJson">auth.json</label>
+          <textarea id="authJson" name="authJson" spellcheck="false"></textarea>
+          <div class="actions noMargin">
+            <button type="submit">保存完整 Profile</button>
+            <button id="loadRightCodeTemplate" class="secondary" type="button">填入 RightCode 模板</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel wide">
+        <div class="panelHeader">
+          <h2>Profiles</h2>
+          <span id="profileCount" class="pill">0</span>
+        </div>
+        <div id="profiles" class="profiles"></div>
+      </section>
+
+      <section class="notice">
+        <strong>安全边界</strong>
+        <span>这个页面只监听 127.0.0.1。Profile 是本机 config.toml 和认证缓存的副本，位于 Codex home 下，文件权限会设置为当前用户可读写。</span>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

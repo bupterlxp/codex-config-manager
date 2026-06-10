@@ -1,0 +1,14 @@
+{
+  "name": "codex-config-manager",
+  "version": "1.0.0",
+  "description": "Local web UI for switching Codex authentication profiles.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --check server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs"
+}
